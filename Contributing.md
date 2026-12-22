@@ -1,31 +1,24 @@
-# Contributing
-We welcome contributions to the hive_ui package! If you have an idea for a new feature or a bug to report, please open an issue on GitHub.
+# Contributing to Hive UI
 
-1-**Fork** the repository on GitHub.
+Thank you for your interest in contributing to `hive_ui`!
 
-2-**Clone** the repository to your local machine.
+## Getting Started
 
-3-**Create a new branch**
+1. Fork the repository and create a branch from `main`.
+2. Run `flutter pub get` in the repository root and in `example/`.
+3. Make your changes with clear dartdoc comments for any new public APIs.
 
-4-**Make your changes** and **commit** them
+## Verification Checklist
 
-5-**Push** your changes to your fork on GitHub.
+Before opening a pull request, please verify:
 
-6-**Create a pull request** to the 'master' branch of the original repository.
+```bash
+dart format --output=none --set-exit-if-changed .
+dart analyze
+flutter test
+cd example && flutter analyze && flutter test
+```
 
-7-**Make sure all tests pass** before submitting your pull request.
+## Reporting Bugs
 
-8-**Include a clear and detailed description** of your changes in the pull request.
-
-9-**Be responsive** to feedback on your pull request.
-
-If you're planning to work on a larger feature, it's a good idea to open an issue first to discuss it with the maintainers.
-
-
-Thanks for contributing to hive_ui!
-
-
-
-
-
-
+Please open an issue at https://github.com/AmrSaied/hive_ui/issues with your Flutter version, Hive / Hive CE version, and reproduction steps.
