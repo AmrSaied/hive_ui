@@ -32,7 +32,7 @@ A Flutter package that allows you to easily work with Hive databases. With this 
 -  Add the package as a dependency in your 'pubspec.yaml' file:
 ```sh
 dependencies:
-  hive_ui: ^1.0.4
+  hive_ui: ^1.0.7
 ```
 -  Import the package in your dart file where you want to use it by adding the following line at the top of the file:
 
@@ -81,13 +81,13 @@ If you would like to contribute to the package, please read the [contributing gu
 
 
 ## HiveBoxesView Parameters
-| Parameters | Name |
-| ------ | ------ |
-| hiveBoxes | The hiveBoxes parameter is a map of boxes to display. In this example, it is set to Boxes.allBoxes, which likely refers to a static property of a Boxes class that contains all the boxes that need to be displayed.|
-| onError | The onError parameter is a callback function that is called when an error occurs. In this example, it is set to a function that shows a toast message with the error message passed as a parameter. |
-| dateFormat  | The dateFormat parameter is the format of the date and time that is used in the view. In this example, it is set to the format "yyyy-MM-dd".|
-| appBarColor |The appBarColor parameter is the color of the app bar. In this example, it is set to a variable called primaryColor. |
-| columnTitleTextStyle | he columnTitleTextStyle and rowTitleTextStyle parameters are the text styles of the column and row titles respectively. In this example, they are set to specific styles with fontWeight: FontWeight.w600 and fontSize: 14.sp for columns and fontSize: 12.sp for rows.|
+| Parameters | Usaged                                                                                                                                                                                                                                                                  |
+| ------ |-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| hiveBoxes | The hiveBoxes parameter is a map of boxes to display. In this example, it is set to Boxes.allBoxes, which likely refers to a static property of a Boxes class that contains all the boxes that need to be displayed.                                                    |
+| onError | The onError parameter is a callback function that is called when an error occurs. In this example, it is set to a function that shows a toast message with the error message passed as a parameter.                                                                     |
+| dateFormat  | The dateFormat parameter is the format of the date and time that is used in the view. In this example, it is set to the format "yyyy-MM-dd".                                                                                                                            |
+| appBarColor | The appBarColor parameter is the color of the app bar. In this example, it is set to a variable called primaryColor.                                                                                                                                                    |
+| columnTitleTextStyle | he columnTitleTextStyle and rowTitleTextStyle parameters are the text styles of the column and row titles respectively. In this example, they are set to specific styles with fontWeight: FontWeight.w600 and fontSize: 14.sp for columns and fontSize: 12.sp for rows. |
 
 
 

@@ -1,7 +1,7 @@
 name: hive_ui
 description:
   DBMS Hive Ui is a package that presents a smart methodology to work with the Hive database, It is easy to view, edit and create new rows.
-version: 1.0.4
+version: 1.0.14
 homepage: "https://github.com/AmrSaied/hive_ui"
 
 environment:
@@ -9,13 +9,9 @@ environment:
   flutter: ">=1.17.0"
 
 dependencies:
-  clipboard: ^0.1.3
   flutter:
     sdk: flutter
   hive_flutter: ^1.1.0
-  intl: ^0.18.0
-  number_pagination: ^0.0.3+2
-  uuid: ^3.0.7
 
 dev_dependencies:
   flutter_test:
@@ -23,6 +19,7 @@ dev_dependencies:
   flutter_lints: ^2.0.1
   build_runner: ^2.3.3
   hive_generator: ^2.0.0
+  mockito: ^5.3.2
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

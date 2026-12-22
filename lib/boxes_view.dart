@@ -230,6 +230,16 @@ class _HiveBoxesViewState extends State<HiveBoxesView> {
     }
   }
 
+  void refresh(HiveViewState state) {
+    _hiveViewState.value = state.copyWith(
+      currentOpenedBox: state.currentOpenedBox,
+      selectedBoxValue: state.currentOpenedBox!.values
+          .map<Map<String, dynamic>>((e) => e.toJson())
+          .toList(),
+    );
+    setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder<HiveViewState>(
@@ -242,55 +252,54 @@ class _HiveBoxesViewState extends State<HiveBoxesView> {
           }
         });
         final selectedBox = viewState.currentOpenedBox;
-
         final boxesList = viewState.boxesMap.keys.toList();
-
         final boxColumns = viewState.selectedBoxValue
             ?.firstWhere((element) => element.keys.length == maximumKeys)
             .keys
             .toList();
-// final boxColumns= column.first;
 
         final boxRows = viewState.selectedBoxValue;
-
+        print(boxRows?.length);
         return Scaffold(
-            appBar: AppBar(
-              backgroundColor: widget.appBarColor,
-              title: Text(
-                selectedBox?.name ?? "",
-              ),
+          appBar: AppBar(
+            backgroundColor: widget.appBarColor,
+            title: Text(
+              selectedBox?.name ?? "",
             ),
-            body: PageView(
-              controller: _pageController,
-              physics: const NeverScrollableScrollPhysics(),
-              children: [
-                HiveBoxesList(
-                  boxes: boxesList.toList(),
-                  onBoxNameSelected: (boxName) => _onBoxSelected(
-                    boxName,
-                    boxesList,
-                  ),
+          ),
+          body: PageView(
+            controller: _pageController,
+            physics: const NeverScrollableScrollPhysics(),
+            children: [
+              HiveBoxesList(
+                boxes: boxesList.toList(),
+                onBoxNameSelected: (boxName) => _onBoxSelected(
+                  boxName,
+                  boxesList,
                 ),
-                if (boxIsNotEmpty(boxColumns, boxRows))
-                  HiveBoxesDetails(
-                    onDeleteRows: (objectIndices) {
-                      _onDeleteRows(objectIndices);
-                    },
-                    onDeleteAll: _onClearBox,
-                    onFieldPressed: onFieldPressed,
-                    onBackPressed: _onExitBoxView,
-                    onAddRow: (map, boxColumns) {
-                      _onAddRow(map, boxColumns);
-                    },
-                    rowTitleTextStyle: widget.rowTitleTextStyle,
-                    columnTitleTextStyle: widget.columnTitleTextStyle,
-                    columns: boxColumns!,
-                    rows: boxRows!,
-                  ),
-                if (viewState.nestedObjectList != null &&
-                    viewState.nestedObjectList!.isNotEmpty)
-                  ...viewState.nestedObjectList!
-                      .map<HiveBoxesDetails>((nestedObject) {
+              ),
+              if (boxIsNotEmpty(boxColumns, boxRows))
+                HiveBoxesDetails(
+                  onDeleteRows: (objectIndices) {
+                    _onDeleteRows(objectIndices);
+                  },
+                  boxTemp: viewState.currentOpenedBox,
+                  onRefresh: () => refresh(viewState),
+                  onDeleteAll: _onClearBox,
+                  onFieldPressed: onFieldPressed,
+                  onBackPressed: _onExitBoxView,
+                  onAddRow: (map, boxColumns) {
+                    _onAddRow(map, boxColumns);
+                  },
+                  rowTitleTextStyle: widget.rowTitleTextStyle,
+                  columnTitleTextStyle: widget.columnTitleTextStyle,
+                  columns: boxColumns!,
+                  rows: boxRows!,
+                ),
+              if (viewState.nestedObjectList != null &&
+                  viewState.nestedObjectList!.isNotEmpty)
+                ...viewState.nestedObjectList!.map<HiveBoxesDetails>(
+                  (nestedObject) {
                     final index =
                         viewState.nestedObjectList!.indexOf(nestedObject);
                     final objectColumns = nestedObject.first.keys.toList();
@@ -322,9 +331,11 @@ class _HiveBoxesViewState extends State<HiveBoxesView> {
                       columns: objectColumns,
                       rows: objectRows,
                     );
-                  })
-              ],
-            ));
+                  },
+                )
+            ],
+          ),
+        );
       },
     );
   }

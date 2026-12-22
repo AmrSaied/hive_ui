@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hive_ui/core/screen_utils.dart';
 import 'package:hive_ui/widgets/update_dialog.dart';
 
 class UpdateDialogTypePicker extends StatelessWidget {
@@ -12,19 +13,34 @@ class UpdateDialogTypePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: UpdateDialogType.values
-          .map(
-            (e) => Flexible(
-              child: RadioListTile<UpdateDialogType>(
+    if (ScreenUtils.instance.isDesktopScreen) {
+      return Row(
+        children: UpdateDialogType.values
+            .map(
+              (e) => Flexible(
+                child: RadioListTile<UpdateDialogType>(
+                  value: e,
+                  groupValue: selectedType,
+                  onChanged: onTypeChanged,
+                  title: Text(e.name),
+                ),
+              ),
+            )
+            .toList(),
+      );
+    } else {
+      return Wrap(
+        children: UpdateDialogType.values
+            .map(
+              (e) => RadioListTile<UpdateDialogType>(
                 value: e,
                 groupValue: selectedType,
                 onChanged: onTypeChanged,
                 title: Text(e.name),
               ),
-            ),
-          )
-          .toList(),
-    );
+            )
+            .toList(),
+      );
+    }
   }
 }
